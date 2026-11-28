@@ -2,7 +2,7 @@ import {createDecipheriv} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const blob=readFileSync('app.enc');
-const key=process.env.APP_BUNDLE_KEY;
+const key=process.env.APP_BUNDLE_CALENDAR_KEY;
 if(!/^[0-9a-f]{64}$/.test(key??'')) throw Error('Missing deployment key');
 const cipher=createDecipheriv('aes-256-gcm',Buffer.from(key,'hex'),blob.subarray(0,12));
 cipher.setAuthTag(blob.subarray(12,28));
